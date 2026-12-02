@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Tabella Anagrafica</title>
+        <h1>Tabella anagrafica.</h1>
+    </head>
+    <body>
+        <table border="1" id="tabella"></table>
+    <script>
+        function stampaTabella(){
+            let tabella = localStorage.getItem("risultato");
+            let tabellaFinita = document.getElementById("tabella").innerHTML = tabella;
+        }
+
+        stampaTabella()
+    </script>
+    </body>
+</html>

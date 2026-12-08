@@ -1,19 +1,44 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>Tabella Anagrafica</title>
-        <h1>Tabella anagrafica.</h1>
-    </head>
-    <body>
-        <table border="1" id="tabella"></table>
+<head>
+    <meta charset="UTF-8">
+    <title>Riepilogo Anagrafica</title>
+</head>
+<body>
+    <h1>Riepilogo Anagrafica</h1>
+    <table border="1">
+        <tr>
+            <th>Campo</th>
+            <th>Valore</th>
+        </tr>
+        <tbody id="risultato">
+        </tbody>
+    </table>
+    <br>
+    <a href="https://dragarso1.github.io/Lavori-TPS/">Torna all'index</a>
     <script>
-        function stampaTabella(){
-            let tabella = localStorage.getItem("risultato");
-            let tabellaFinita = document.getElementById("tabella").innerHTML = tabella;
+        let anagrafica = [];
+        for (let i = 0; i < 9; i++) {
+            anagrafica.push(localStorage.getItem(i));
         }
+        let campi = [
+            "Nome",
+            "Cognome",
+            "Età",
+            "Sesso",
+            "Indirizzo",
+            "Città",
+            "Provincia",
+            "Sport",
+            "Commenti"
+        ];
+        let tabella = "";
+        for (let i = 0; i < anagrafica.length; i++) {
 
-        stampaTabella()
+            tabella += "<tr><td>" + campi[i] + "</td>";
+            tabella += "<td>" + anagrafica[i] + "</td></tr>";
+        }
+        document.getElementById("risultato").innerHTML = tabella;
     </script>
-    </body>
+</body>
 </html>

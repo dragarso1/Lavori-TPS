@@ -4,167 +4,96 @@
     <meta charset="UTF-8">
     <title>Anagrafica 1.0</title>
 </head>
-
 <body>
-
-<h1>Anagrafica 1.0</h1>
-
-<p>
-    Nome
-    <br>
-    <input type="text" id="nome">
-    <br>
-
-    Cognome
-    <br>
-    <input type="text" id="cognome">
-    <br>
-
-    Età
-    <br>
-    <input type="number" id="eta">
-    <br>
-
-    Sesso
-    <br>
-    <input type="radio" id="sesso1" name="sesso">
-    M
-    <br>
-    <input type="radio" id="sesso2" name="sesso">
-    F
-    <br>
-    <input type="radio" id="sesso3" name="sesso">
-    Altro
-    <br>
-
-    Indirizzo
-    <br>
-    <input type="text" id="indirizzo">
-    <br>
-
-    Città
-    <br>
-    <input type="text" id="citta">
-    <br>
-
-    Provincia
-    <br>
-    <select id="provincia">
-        <option value="">Seleziona una provincia</option>
-        <option value="Milano">Milano</option>
-        <option value="Roma">Roma</option>
-        <option value="Torino">Torino</option>
-        <option value="Napoli">Napoli</option>
-    </select>
-    <br>
-
-    Sport
-    <br>
-    <input type="checkbox" id="sport1"> Calcio
-    <br>
-    <input type="checkbox" id="sport2"> Atletica
-    <br>
-    <input type="checkbox" id="sport3"> Pallavolo
-    <br>
-    <input type="checkbox" id="sport4"> Tennis
-    <br>
-    <input type="checkbox" id="sport5"> Nuoto
-    <br>
-
-    Commenti (inserire eventuali commenti)
-    <br>
-    <textarea id="commenti"></textarea>
-</p>
-
-<button id="pulsante" onclick="inviaTabella()">Conferma</button>
-<br>
-<a href="https://dragarso1.github.io/Lavori-TPS/stampaanAgrafica.html">Vai alla tabella</a>
-<br>
-<a href="https://dragarso1.github.io/Lavori-TPS/stampaanAgrafica.html">Torna all'index</a>
-<script>
-
-    function inviaTabella() {
-
-        let nome = document.getElementById("nome").value;
-        let cognome = document.getElementById("cognome").value;
-        let eta = document.getElementById("eta").value;
-
-        let sesso1 = document.getElementById("sesso1").checked;
-        let sesso2 = document.getElementById("sesso2").checked;
-        let sesso3 = document.getElementById("sesso3").checked;
-
-        let sesso = "";
-
-        if (sesso1 == true) {
-            sesso = "M";
+    <h1>Anagrafica 1.0</h1>
+    <p>
+        Nome: <input type="text" id="nome">
+        <br>
+        Cognome: <input type="text" id="cognome">
+        <br>
+        Età: <input type="number" id="eta">
+        <br>
+        Sesso:
+        <br>
+        <input type="radio" id="sesso1" name="sesso"> M
+        <br>
+        <input type="radio" id="sesso2" name="sesso"> F
+        <br>
+        <input type="radio" id="sesso3" name="sesso"> Altro
+        <br>
+        Indirizzo: <input type="text" id="indirizzo">
+        <br>
+        Città: <input type="text" id="citta">
+        <br>
+        Provincia: 
+        <br>
+        <select id="provincia">
+            <option value="">Seleziona una provincia</option>
+            <option value="Milano">Milano</option>
+            <option value="Roma">Roma</option>
+            <option value="Torino">Torino</option>
+            <option value="Napoli">Napoli</option>
+        </select>
+        <br>
+        Sport: 
+        <br>
+        <input type="checkbox" id="sport1"> Calcio
+        <br>
+        <input type="checkbox" id="sport2"> Atletica
+        <br>
+        <input type="checkbox" id="sport3"> Pallavolo
+        <br>
+        <input type="checkbox" id="sport4"> Tennis
+        <br>
+        <input type="checkbox" id="sport5"> Nuoto
+        <br>
+        Commenti
+        <br>
+        <textarea id="commenti"></textarea>
+    </p>
+    <button onclick="inviaTabella()">Conferma</button>
+    <script>
+        function inviaTabella() {
+            let anagrafica = [];
+            anagrafica.push(document.getElementById("nome").value);
+            anagrafica.push(document.getElementById("cognome").value);
+            anagrafica.push(document.getElementById("eta").value);
+            let sesso = "";
+            if (document.getElementById("sesso1").checked == true) {
+                sesso = "M";
+            }
+            if (document.getElementById("sesso2").checked == true) {
+                sesso = "F";
+            }
+            if (document.getElementById("sesso3").checked == true) {
+                sesso = "Altro";
+            }
+            anagrafica.push(sesso);
+            anagrafica.push(document.getElementById("indirizzo").value);
+            anagrafica.push(document.getElementById("citta").value);
+            anagrafica.push(document.getElementById("provincia").value);
+            let sport = "";
+            if (document.getElementById("sport1").checked == true) {
+                sport += "Calcio ";
+            }
+            if (document.getElementById("sport2").checked == true) {
+                sport += "Atletica ";
+            }
+            if (document.getElementById("sport3").checked == true) {
+                sport += "Pallavolo ";
+            }
+            if (document.getElementById("sport4").checked == true) {
+                sport += "Tennis ";
+            }
+            if (document.getElementById("sport5").checked == true) {
+                sport += "Nuoto ";
+            }
+            anagrafica.push(sport);
+            anagrafica.push(document.getElementById("commenti").value);
+            for (let i = 0; i < anagrafica.length; i++) {
+                localStorage.setItem(i, anagrafica[i]);
+            }
         }
-
-        if (sesso2 == true) {
-            sesso = "F";
-        }
-
-        if (sesso3 == true) {
-            sesso = "Altro";
-        }
-
-        let indirizzo = document.getElementById("indirizzo").value;
-        let citta = document.getElementById("citta").value;
-        let provincia = document.getElementById("provincia").value;
-
-        let sport1 = document.getElementById("sport1").checked;
-        let sport2 = document.getElementById("sport2").checked;
-        let sport3 = document.getElementById("sport3").checked;
-        let sport4 = document.getElementById("sport4").checked;
-        let sport5 = document.getElementById("sport5").checked;
-
-        let sport = "";
-
-        if (sport1 == true) {
-            sport += "Calcio ";
-        }
-
-        if (sport2 == true) {
-            sport += "Atletica ";
-        }
-
-        if (sport3 == true) {
-            sport += "Pallavolo ";
-        }
-
-        if (sport4 == true) {
-            sport += "Tennis ";
-        }
-
-        if (sport5 == true) {
-            sport += "Nuoto ";
-        }
-
-        let commenti = document.getElementById("commenti").value;
-
-        let risultato =
-
-            "<tr><td>Nome</td><td>" + nome + "</td></tr>" +
-
-            "<tr><td>Cognome</td><td>" + cognome + "</td></tr>" +
-
-            "<tr><td>Età</td><td>" + eta + "</td></tr>" +
-
-            "<tr><td>Sesso</td><td>" + sesso + "</td></tr>" +
-
-            "<tr><td>Indirizzo</td><td>" + indirizzo + "</td></tr>" +
-
-            "<tr><td>Città</td><td>" + citta + "</td></tr>" +
-
-            "<tr><td>Provincia</td><td>" + provincia + "</td></tr>" +
-
-            "<tr><td>Sport</td><td>" + sport + "</td></tr>" +
-
-            "<tr><td>Commenti</td><td>" + commenti + "</td></tr>";
-
-        localStorage.setItem("risultato", risultato);
-    }
-
-</script>
-
+    </script>
 </body>
 </html>
